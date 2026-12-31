@@ -26,6 +26,12 @@ page, on paper and as a PDF.
 - After any change to text or CSS, check that each page still ends above its
   footer, in both languages. If it does not fit, shorten the text; do not shrink
   the font or spacing.
+- On mobile (900px and below), blocks become separate cards. Check that the gaps
+  between cards and titles are the same everywhere, including between sections
+  and between former pages, and that nothing scrolls sideways. The only
+  exception is a card split over two pages (`content-card--merge-down` / `-up`).
+- Use the existing spacing variables (`--space-between-cards`) instead of new
+  fixed values.
 - "Details" panels are not printed: key facts must be on the page itself.
 
 ## Check before finishing

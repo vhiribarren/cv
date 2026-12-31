@@ -978,7 +978,9 @@ body.is-overlay-active {
         margin-bottom: var(--space-between-cards);
     }
 
-    .content-card:last-child {
+    /* The last visible card can be followed by the hidden block of a detail panel */
+    .content-card:last-child,
+    .content-card:has(+ .u-hidden) {
         margin-bottom: 0;
     }
 
@@ -1038,7 +1040,7 @@ body.is-overlay-active {
     .skills__column {
         display: flex;
         flex-direction: column;
-        gap: 0.5rem;
+        gap: var(--space-between-cards);
     }
 
     .page-footer {
