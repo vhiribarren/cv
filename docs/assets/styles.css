@@ -464,11 +464,6 @@ ul {
     text-align: left;
 }
 
-.intro__bio {
-    text-align: justify;
-    text-indent: 1rem;
-}
-
 .columns {
     display: flex;
     gap: var(--space-between-columns);
