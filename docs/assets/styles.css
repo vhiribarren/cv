@@ -474,9 +474,13 @@ ul {
 }
 
 .skills {
-    -webkit-column-count: 2;
-    column-count: 2;
-    column-gap: 0.75rem;
+    display: flex;
+    gap: 0.75rem;
+}
+
+.skills__column {
+    flex: 1;
+    min-width: 0;
 }
 
 .skill-item {
@@ -1030,8 +1034,8 @@ body.is-overlay-active {
         border-bottom: none;
     }
 
-    .skills {
-        column-count: 1;
+    .skills,
+    .skills__column {
         display: flex;
         flex-direction: column;
         gap: 0.5rem;
@@ -1090,33 +1094,6 @@ body.is-overlay-active {
         display: block;
         height: 100% !important;
         min-height: 0 !important;
-    }
-
-    /* SAFARI ONLY: Safari's WebKit engine totally fails to print multi-columns 
-       with variable heights. We isolate Safari using its exclusive system font 
-       shorthand and force a 2-column Grid with slightly tighter margins to precisely match. */
-    @supports (font: -apple-system-body) and (-webkit-appearance: none) {
-        .skills {
-            display: grid !important;
-            grid-template-columns: 1fr 1fr;
-            row-gap: 0;
-        }
-
-        .skill-item {
-            page-break-inside: avoid !important;
-            break-inside: avoid !important;
-        }
-
-        dl,
-        p,
-        h1,
-        h2 {
-            margin-bottom: 0.25rem !important;
-        }
-
-        ul {
-            margin-top: 0 !important;
-        }
     }
 
     section {

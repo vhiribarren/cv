@@ -32,5 +32,4 @@ page, on paper and as a PDF.
 
 - Chrome, Firefox and Safari: on screen, and printed or saved as PDF.
 - Mobile width, dark mode, and embedded in an iframe (see README).
-- Safari has its own print rules in `styles.css`: keep them working.
 - Say which browsers were really tested, and which were not.
