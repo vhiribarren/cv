@@ -664,6 +664,8 @@ All other rights are reserved.
                 <div class="columns__item">
                     <section id="languages">
                         <h2>🇫🇷 Langues</h2>
+                        <button type="button" class="detail-btn detail-btn--heading" data-detail="detail-japanese"
+                            aria-haspopup="dialog" aria-label="Détails sur le japonais">Détails</button>
                         <div class="content-card">
                             <dl>
                                 <dt><strong>Français :</strong></dt>
@@ -676,7 +678,7 @@ All other rights are reserved.
                                 </dd>
                             </dl>
                         </div>
-                        <div class="section__detail u-hidden">
+                        <div id="detail-japanese" class="u-hidden">
                             <h2>🇫🇷 Langues</h2>
                             <h3>À propos du japonais</h3>
                             <p>Intéressé par la culture japonaise et souhaitant me familiariser avec les
@@ -737,13 +739,27 @@ All other rights are reserved.
                     </section>
 
                     <section id="projects">
-                        <h2>🔨 Projets personnels</h2>
+                        <h2>🔨 Projets perso</h2>
+                        <button type="button" class="detail-btn detail-btn--heading" data-detail="detail-projects"
+                            aria-haspopup="dialog" aria-label="Détails sur les projets perso">Détails</button>
                         <div class="content-card">
                             <p><a href="https://pragsight.com">Pragsight</a> : application web local-first
                                 de gestion de projet. Fonctionne hors ligne, sans compte.</p>
+                            <div class="tech-pills">
+                                <span class="tech-pills__item">React</span>
+                                <span class="tech-pills__item">TypeScript</span>
+                                <span class="tech-pills__item">PWA</span>
+                                <span class="tech-pills__item">Cloudflare</span>
+                                <span class="tech-pills__item">Claude Code</span>
+                            </div>
                             <p><a href="https://github.com/vhiribarren/beacon-simulator-android">Android Beacon
                                     Simulator</a> (archivé) :
                                 simule des beacons Bluetooth LE. +30 000 téléchargements sur le Play Store.</p>
+                            <div class="tech-pills">
+                                <span class="tech-pills__item">Java</span>
+                                <span class="tech-pills__item">Android</span>
+                                <span class="tech-pills__item">Bluetooth LE</span>
+                            </div>
                             <p><a href="https://conclave.alea.net">Conclave</a> : Planning Poker pour équipes à distance
                             </p>
                             <p><a href="https://github.com/vhiribarren/advent-of-code">Advent of Code</a> :
@@ -752,6 +768,55 @@ All other rights are reserved.
                                     matrix Rust driver pour nRF52833</a> : piloter une matrice LED avec un BBC
                                 micro:bit.
                             </p>
+                        </div>
+                        <div id="detail-projects" class="u-hidden">
+                            <h2>🔨 Projets perso</h2>
+                            <h3><a href="https://pragsight.com" target="_blank" rel="noopener noreferrer">Pragsight</a></h3>
+                            <div class="tech-pills">
+                                <span class="tech-pills__item">React</span>
+                                <span class="tech-pills__item">TypeScript</span>
+                                <span class="tech-pills__item">PWA</span>
+                                <span class="tech-pills__item">Cloudflare</span>
+                                <span class="tech-pills__item">Claude Code</span>
+                            </div>
+                            <p>La planification de projet dans le navigateur : planning, backlog, cartes, phases et personnes. Je l'ai
+                                conçu, développé et mis en production seul, en huit mois de temps personnel, avec Claude Code.</p>
+                            <ul>
+                                <li><strong>Entièrement hors ligne :</strong> pas de compte, pas d'API, aucun serveur qui conserve les
+                                    projets.</li>
+                                <li><strong>Mises à jour précises :</strong> l'application se met à jour seule, en ne récupérant que le
+                                    nécessaire.</li>
+                                <li><strong>Licences sans serveur :</strong> les fonctionnalités protégées sont publiées chiffrées, et
+                                    inutilisables sans licence.</li>
+                                <li><strong>Pensé pour rester clair :</strong> là où des outils comme Jira laissent beaucoup de liberté,
+                                    Pragsight fait des choix assumés. Sa hiérarchie sémantique découpe le travail sur plusieurs niveaux
+                                    sans que leurs états se contredisent.</li>
+                                <li><strong>Agent IA intégré :</strong> il crée et gère des projets, et consulte la documentation. Non
+                                    exposé actuellement : sans serveur, chacun devrait fournir sa propre clé d'API Claude, et WebMCP
+                                    n'est pas encore prêt.</li>
+                                <li><strong>Géré comme un produit en production :</strong> environnement de staging, site, documentation et
+                                    notes de version, en français et en anglais.</li>
+                            </ul>
+                            <h3><a href="https://github.com/vhiribarren/beacon-simulator-android" target="_blank" rel="noopener noreferrer">Android Beacon Simulator</a></h3>
+                            <div class="tech-pills">
+                                <span class="tech-pills__item">Java</span>
+                                <span class="tech-pills__item">Android</span>
+                                <span class="tech-pills__item">Bluetooth LE</span>
+                            </div>
+                            <p>Une application qui transforme un téléphone Android en beacon Bluetooth LE virtuel, pour que les
+                                développeurs testent leurs logiciels sans beacon physique. Elle est aujourd'hui
+                                archivée, après plus de 30&nbsp;000 téléchargements sur le Play Store.</p>
+                            <ul>
+                                <li><strong>Origine :</strong> né d'un besoin sur TEX, la plateforme télématique d'AXA. Un allume-cigare
+                                    Bluetooth servait de beacon : en montant en voiture, l'iPhone le détectait et lançait la collecte
+                                    de données. Je voulais simuler ce signal sans l'allume-cigare, et les outils existants ne me
+                                    convenaient pas.</li>
+                                <li><strong>Copie de beacon :</strong> scanner un beacon proche et reprendre sa configuration, ce que les
+                                    outils du moment ne proposaient pas.</li>
+                                <li><strong>Trois formats :</strong> AltBeacon, Eddystone et iBeacon.</li>
+                                <li><strong>Open source :</strong> sauf la prise en charge d'iBeacon, exclue à cause des conditions de
+                                    licence d'Apple.</li>
+                            </ul>
                         </div>
                     </section>
                 </div>
@@ -762,7 +827,7 @@ All other rights are reserved.
 
     <!-- Overlay and Drawer for section details -->
     <div id="detail-overlay" class="detail-overlay"></div>
-    <div id="detail-drawer" class="detail-drawer">
+    <div id="detail-drawer" class="detail-drawer" role="dialog" aria-modal="true" tabindex="-1">
         <button id="close-drawer-btn" class="close-btn" aria-label="Fermer les détails">
             <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"

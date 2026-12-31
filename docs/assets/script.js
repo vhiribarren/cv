@@ -9,47 +9,30 @@ All other rights are reserved.
 
 /**
  * ============================================================================
- * FEATURE: Section Details (Fullscreen Overlay)
- * Handles opening and closing the detail views of sections.
+ * FEATURE: Detail Panels (Drawer)
+ * A button with data-detail="some-id" opens the hidden block that has this id.
  * ============================================================================
  */
-(function initSectionDetails() {
-    const allDetailsBlocks = document.querySelectorAll('.section__detail');
-    const sections = Array.from(allDetailsBlocks).map(detail => detail.parentElement);
-
+(function initDetailPanels() {
     const detailOverlay = document.getElementById('detail-overlay');
     const detailDrawer = document.getElementById('detail-drawer');
     const detailContent = document.getElementById('detail-content');
     const closeBtn = document.getElementById('close-drawer-btn');
 
-    let activeSection = null;
-
     if (!detailOverlay || !detailDrawer || !detailContent || !closeBtn) return;
 
-    sections.forEach(section => {
-        const detailBlock = section.querySelector('.section__detail');
-        if (detailBlock) {
-            section.classList.add('section--interactive');
-        }
+    // Everything behind the drawer, made unreachable while it is open
+    const background = document.querySelectorAll('body > header, body > main');
 
-        section.addEventListener('click', (e) => {
-            // Prevent triggering if already in fullscreen or if clicking a link inside
-            if (activeSection === section || e.target.tagName.toLowerCase() === 'a') return;
+    let activeButton = null;
+    let cleanupTimeout = null;
 
-            if (!section.classList.contains('section--interactive')) return;
-
-            openFullscreen(section);
-        });
+    document.querySelectorAll('.detail-btn').forEach(button => {
+        button.addEventListener('click', () => openDrawer(button));
     });
 
-    closeBtn.addEventListener('click', closeFullscreen);
-
-    // Close on click outside the content
-    detailOverlay.addEventListener('click', (e) => {
-        if (e.target === detailOverlay) {
-            closeFullscreen();
-        }
-    });
+    closeBtn.addEventListener('click', closeDrawer);
+    detailOverlay.addEventListener('click', closeDrawer);
 
     // Prevent parent scrolling via the overlay
     const preventScroll = (e) => e.preventDefault();
@@ -64,46 +47,45 @@ All other rights are reserved.
 
     // Close on Escape key
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && detailOverlay.classList.contains('is-open')) {
-            closeFullscreen();
-        }
+        if (e.key === 'Escape') closeDrawer();
     });
 
-    function openFullscreen(section) {
+    function openDrawer(button) {
+        const detailBlock = document.getElementById(button.dataset.detail);
+        if (!detailBlock) return;
+
+        // A previous drawer may still be closing: keep it from clearing the new content
+        clearTimeout(cleanupTimeout);
+        activeButton = button;
+
         // Prevent body scrolling
         document.body.classList.add('is-overlay-active');
 
-        activeSection = section;
-
-        // Check if there is a detailed content block
-        const detailBlock = section.querySelector('.section__detail');
-        if (!detailBlock) return;
-
         // Capture current view offset to position the drawer statically (especially for iframe embeds)
         const headerOffset = getComputedStyle(document.documentElement).getPropertyValue('--header-offset').trim();
-        const topPos = (headerOffset && headerOffset !== '0px' && headerOffset !== '') ? headerOffset : `${window.scrollY}px`;
+        const topPos = (headerOffset && headerOffset !== '0px') ? headerOffset : `${window.scrollY}px`;
         document.documentElement.style.setProperty('--drawer-static-top', topPos);
 
-        // Clone the content to stick in the overlay
+        // Clone the content, without its id to avoid duplicates in the DOM
         const clonedContent = detailBlock.cloneNode(true);
-
-        // Ensure the clone is visible (in case we cloned a .u-hidden detail block)
         clonedContent.classList.remove('u-hidden');
-
-        // Remove the ID from the clone to avoid duplicates in the DOM
         clonedContent.removeAttribute('id');
+        detailContent.replaceChildren(clonedContent);
+        detailContent.scrollTop = 0;
 
-        // Clear previous content and append new
-        detailContent.innerHTML = '';
-        detailContent.appendChild(clonedContent);
+        const title = clonedContent.querySelector('h2');
+        detailDrawer.setAttribute('aria-label', title ? title.textContent : button.textContent);
 
         // Show overlay and drawer
         detailOverlay.classList.add('is-open');
         detailDrawer.classList.add('is-open');
+
+        background.forEach(el => { el.inert = true; });
+        detailDrawer.focus({ preventScroll: true });
     }
 
-    function closeFullscreen() {
-        if (!activeSection) return;
+    function closeDrawer() {
+        if (!activeButton) return;
 
         // Hide overlay and drawer
         detailOverlay.classList.remove('is-open');
@@ -112,11 +94,13 @@ All other rights are reserved.
         // Restore body scrolling
         document.body.classList.remove('is-overlay-active');
 
-        // Clear references and content after transition finishes
-        setTimeout(() => {
-            detailContent.innerHTML = '';
-            activeSection = null;
-        }, 400); // Wait for CSS transition (0.4s)
+        // Give the focus back to the button that opened the drawer
+        background.forEach(el => { el.inert = false; });
+        activeButton.focus({ preventScroll: true });
+        activeButton = null;
+
+        // Clear content after transition finishes
+        cleanupTimeout = setTimeout(() => detailContent.replaceChildren(), 400); // Wait for CSS transition (0.4s)
     }
 })();
 

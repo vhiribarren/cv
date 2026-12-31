@@ -658,6 +658,8 @@ All other rights are reserved.
                 <div class="columns__item">
                     <section id="languages">
                         <h2>🇫🇷 Languages</h2>
+                        <button type="button" class="detail-btn detail-btn--heading" data-detail="detail-japanese"
+                            aria-haspopup="dialog" aria-label="Details about Japanese">Details</button>
                         <div class="content-card">
                             <dl>
                                 <dt><strong>French:</strong></dt>
@@ -670,7 +672,7 @@ All other rights are reserved.
                                     level</dd>
                             </dl>
                         </div>
-                        <div class="section__detail u-hidden">
+                        <div id="detail-japanese" class="u-hidden">
                             <h2>🇫🇷 Languages</h2>
                             <h3>About Japanese</h3>
                             <p>Being interested in the Japanese culture and wanting to be more familiar with Chinese
@@ -730,13 +732,27 @@ All other rights are reserved.
                     </section>
 
                     <section id="projects">
-                        <h2>🔨 Some side projects</h2>
+                        <h2>🔨 Side projects</h2>
+                        <button type="button" class="detail-btn detail-btn--heading" data-detail="detail-projects"
+                            aria-haspopup="dialog" aria-label="Details about side projects">Details</button>
                         <div class="content-card">
                             <p><a href="https://pragsight.com">Pragsight</a>: local-first web app for
                                 project planning. Works offline, no account needed.</p>
+                            <div class="tech-pills">
+                                <span class="tech-pills__item">React</span>
+                                <span class="tech-pills__item">TypeScript</span>
+                                <span class="tech-pills__item">PWA</span>
+                                <span class="tech-pills__item">Cloudflare</span>
+                                <span class="tech-pills__item">Claude Code</span>
+                            </div>
                             <p><a href="https://github.com/vhiribarren/beacon-simulator-android">Android Beacon
                                     Simulator</a> (retired):
                                 simulate Bluetooth LE beacons. More than 30 000 downloads on the Play Store.</p>
+                            <div class="tech-pills">
+                                <span class="tech-pills__item">Java</span>
+                                <span class="tech-pills__item">Android</span>
+                                <span class="tech-pills__item">Bluetooth LE</span>
+                            </div>
                             <p><a href="https://conclave.alea.net">Conclave</a>: Planning Poker for remote teams
                             </p>
                             <p><a href="https://github.com/vhiribarren/advent-of-code">Advent of Code contest</a>: train
@@ -744,6 +760,52 @@ All other rights are reserved.
                             <p><a href="https://github.com/vhiribarren/nrf52833-rgb-led-matrix-lib-rust">RGB LED
                                     matrix Rust driver for nRF52833</a>: manage a LED board with a BBC micro:bit chip.
                             </p>
+                        </div>
+                        <div id="detail-projects" class="u-hidden">
+                            <h2>🔨 Side projects</h2>
+                            <h3><a href="https://pragsight.com" target="_blank" rel="noopener noreferrer">Pragsight</a></h3>
+                            <div class="tech-pills">
+                                <span class="tech-pills__item">React</span>
+                                <span class="tech-pills__item">TypeScript</span>
+                                <span class="tech-pills__item">PWA</span>
+                                <span class="tech-pills__item">Cloudflare</span>
+                                <span class="tech-pills__item">Claude Code</span>
+                            </div>
+                            <p>Project planning in the browser: timelines, backlogs, boards, phases and people. I designed, built and
+                                launched it on my own, over eight months of personal time, working with Claude Code.</p>
+                            <ul>
+                                <li><strong>Fully offline:</strong> no account, no API, and no server holding the projects.</li>
+                                <li><strong>Precise updates:</strong> the app updates itself, fetching only what is needed.</li>
+                                <li><strong>Licensing without a server:</strong> protected features are published encrypted, and cannot be
+                                    used without a license.</li>
+                                <li><strong>Clarity by design:</strong> where tools like Jira leave a lot of freedom, Pragsight makes
+                                    deliberate choices. Its semantic hierarchy breaks work down over several levels without their states
+                                    contradicting each other.</li>
+                                <li><strong>Built-in AI agent:</strong> it creates and manages projects, and looks things up in the
+                                    documentation. Not currently exposed: without a server, each user would have to supply their own
+                                    Claude API key, and WebMCP is not ready yet.</li>
+                                <li><strong>Run as a production product:</strong> staging environment, website, documentation and release
+                                    notes, in English and French.</li>
+                            </ul>
+                            <h3><a href="https://github.com/vhiribarren/beacon-simulator-android" target="_blank" rel="noopener noreferrer">Android Beacon Simulator</a></h3>
+                            <div class="tech-pills">
+                                <span class="tech-pills__item">Java</span>
+                                <span class="tech-pills__item">Android</span>
+                                <span class="tech-pills__item">Bluetooth LE</span>
+                            </div>
+                            <p>An app that turns an Android phone into a virtual Bluetooth LE beacon, so that developers can test their
+                                software without physical beacons. It is now retired, after more than 30&nbsp;000 downloads on the
+                                Play Store.</p>
+                            <ul>
+                                <li><strong>Origin:</strong> born from a need on TEX, AXA's telematics platform. A Bluetooth cigarette
+                                    lighter adapter acted as a beacon: when the driver got in, the iPhone detected it and started
+                                    collecting data. I wanted to simulate that signal without the adapter, and the existing tools fell
+                                    short.</li>
+                                <li><strong>Beacon copy:</strong> scan a nearby beacon and reuse its configuration, which the tools of the
+                                    time did not offer.</li>
+                                <li><strong>Three formats:</strong> AltBeacon, Eddystone and iBeacon.</li>
+                                <li><strong>Open source:</strong> except for iBeacon support, left out because of Apple's license terms.</li>
+                            </ul>
                         </div>
                     </section>
                 </div>
@@ -754,7 +816,7 @@ All other rights are reserved.
 
     <!-- Overlay and Drawer for section details -->
     <div id="detail-overlay" class="detail-overlay"></div>
-    <div id="detail-drawer" class="detail-drawer">
+    <div id="detail-drawer" class="detail-drawer" role="dialog" aria-modal="true" tabindex="-1">
         <button id="close-drawer-btn" class="close-btn" aria-label="Close details">
             <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"

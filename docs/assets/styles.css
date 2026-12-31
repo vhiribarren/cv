@@ -34,7 +34,12 @@ All other rights are reserved.
     --space-card-padding: 0.75rem;
     --space-between-cards: 0.75rem;
 
+    --space-after-project-pills: 0.75rem;
+
     --drawer-padding: 3rem;
+    --space-between-detail-topics: 1.75rem;
+    --space-between-detail-points: 0.35rem;
+    --space-after-detail-pills: 0.6rem;
 
     --overlay-max-width: 900px;
     --blur-standard: 8px;
@@ -292,32 +297,6 @@ section {
     scroll-margin-top: 6rem;
 }
 
-.section--interactive {
-    cursor: zoom-in;
-}
-
-.section--interactive::after {
-    content: "🔍";
-    position: absolute;
-    top: 0.15rem;
-    right: 1rem;
-    font-size: 1.2rem;
-    opacity: 0.5;
-    transition: opacity 0.3s ease, transform 0.3s ease;
-}
-
-.section--interactive:hover::after {
-    opacity: 1;
-    transform: scale(1.1);
-}
-
-.section--interactive:hover {
-    background-color: var(--accent-light);
-    border-color: rgba(37, 99, 235, 0.2);
-    transform: translateY(-2px);
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-}
-
 cv-page {
     display: block;
 }
@@ -513,23 +492,6 @@ ul {
     transition: all 0.3s ease;
 }
 
-.skill-item.section--interactive:hover {
-    padding: var(--space-card-padding) 1rem;
-    margin-top: calc(-1 * var(--space-card-padding));
-    margin-left: 0;
-    margin-right: 0;
-    z-index: 10;
-}
-
-.skill-item.section--interactive:hover::after {
-    top: 0.65rem;
-}
-
-.skill-item.section--interactive::after {
-    opacity: 1;
-    top: -0.1rem;
-}
-
 .skill-item h3 {
     font-size: 0.95rem;
     font-weight: 600;
@@ -612,6 +574,49 @@ header>* {
     font-weight: 500;
 }
 
+/* Side projects: keep the pills close to the project they describe */
+.content-card > p:has(+ .tech-pills) {
+    margin-bottom: 0;
+}
+
+.content-card > .tech-pills {
+    margin-bottom: var(--space-after-project-pills);
+}
+
+/* Opens a detail panel in the drawer */
+.detail-btn {
+    font-family: inherit;
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--accent-color);
+    background-color: var(--accent-light);
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    padding: 0.05rem 0.5rem;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.detail-btn:hover {
+    color: var(--paper-color);
+    background-color: var(--accent-color);
+}
+
+.detail-btn:focus-visible,
+.close-btn:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+/* Variant placed over the right end of a section title */
+.detail-btn--heading {
+    position: absolute;
+    top: 0.55rem;
+    right: 0.6rem;
+}
+
 /* Classes applied to body when a section is zoomed to prevent scrolling */
 body.is-overlay-active {
     overflow: hidden;
@@ -649,6 +654,10 @@ body.is-overlay-active {
     flex-direction: column;
 }
 
+.detail-drawer:focus {
+    outline: none;
+}
+
 .detail-drawer.is-open {
     visibility: visible;
     transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1), visibility 0s 0s;
@@ -669,19 +678,20 @@ body.is-overlay-active {
     cursor: default;
 }
 
-.detail-drawer__content .section--interactive:hover {
-    background-color: transparent;
-    border-color: transparent;
-    transform: none;
-    box-shadow: none;
-}
-
-.detail-drawer__content .section--interactive::after {
-    display: none;
-}
-
 .detail-drawer__content h2 {
     font-size: 1.75rem;
+}
+
+.detail-drawer__content h3:not(:first-of-type) {
+    margin-top: var(--space-between-detail-topics);
+}
+
+.detail-drawer__content .tech-pills {
+    margin-bottom: var(--space-after-detail-pills);
+}
+
+.detail-drawer__content li:not(:last-child) {
+    margin-bottom: var(--space-between-detail-points);
 }
 
 .detail-drawer__content .columns {
@@ -718,7 +728,7 @@ body.is-overlay-active {
     .detail-drawer {
         top: 0;
         right: 0;
-        width: 450px;
+        width: 640px;
         max-width: 90vw;
         height: 100vh;
         transform: translateX(100%);
@@ -1025,20 +1035,6 @@ body.is-overlay-active {
         border-bottom: none;
     }
 
-    .content-card.section--interactive::after {
-        top: 1rem;
-        right: 1rem;
-    }
-
-    .content-card.section--interactive:hover {
-        background-color: var(--accent-light);
-        border-radius: 8px;
-        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-        transform: translateY(-2px);
-        border-color: transparent;
-        z-index: 2;
-    }
-
     .skills {
         column-count: 1;
         display: flex;
@@ -1134,17 +1130,10 @@ body.is-overlay-active {
         cursor: default;
     }
 
-    .section--interactive:hover,
-    .skill-item.section--interactive:hover {
-        transform: none;
-        box-shadow: none;
-        margin-top: 0;
-    }
-
     .detail-overlay,
     .detail-drawer,
     header,
-    .section--interactive::after {
+    .detail-btn {
         display: none !important;
     }
 }
