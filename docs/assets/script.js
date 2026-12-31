@@ -122,9 +122,6 @@ All other rights are reserved.
         };
 
         printDocBtn.addEventListener('click', triggerPrint);
-        // Some mobile browsers may not fire "click" reliably for buttons,
-        // so also listen for touchend to ensure the action runs.
-        printDocBtn.addEventListener('touchend', triggerPrint);
     }
 })();
 
